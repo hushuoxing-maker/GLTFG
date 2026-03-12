@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>粘土工坊 · 高级粘土风格海报提示词智能体</title>
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:"Microsoft YaHei",sans-serif;
+}
+body{
+    background: linear-gradient(135deg,#0f172a,#1e293b,#020617);
+    color:#fff;
+    padding:40px;
+    min-height:100vh;
+}
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+h1{
+    text-align:center;
+    font-size:32px;
+    margin-bottom:30px;
+    letter-spacing:2px;
+}
+.inputBox{
+    background:#0f172a;
+    padding:25px;
+    border-radius:10px;
+    margin-bottom:30px;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+.inputBox input,
+.inputBox textarea{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+}
+.inputBox textarea{
+    height:80px;
+    resize:none;
+}
+button{
+    background:#3b82f6;
+    border:none;
+    padding:12px 20px;
+    border-radius:6px;
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+}
+button:hover{
+    background:#2563eb;
+}
+.result{
+    margin-top:20px;
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(450px,1fr));
+    gap:20px;
+}
+.card{
+    background:#020617;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,0.4);
+    position:relative;
+    line-height:1.7;
+}
+.copyBtn{
+    position:absolute;
+    right:15px;
+    top:15px;
+    background:#22c55e;
+    padding:6px 12px;
+    font-size:14px;
+    border-radius:5px;
+    cursor:pointer;
+}
+.copyBtn:hover{
+    background:#16a34a;
+}
+.number{
+    font-size:18px;
+    color:#38bdf8;
+    margin-bottom:8px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>粘土工坊 · 高级粘土风格海报提示词智能体</h1>
+<div class="inputBox">
+    <input id="title" placeholder="输入海报主题">
+    <input id="subtitle" placeholder="输入海报副标题">
+    <input id="type" placeholder="输入海报类型（如手工体验 / 文创市集 / 产品推广）">
+    <textarea id="content" placeholder="输入辅助文字/说明/口号等内容（可选）"></textarea>
+    <button onclick="generate()">生成 20 组提示词</button>
+</div>
+<div id="result" class="result"></div>
+</div>
+
+<script>
+function random(arr){
+    return arr[Math.floor(Math.random()*arr.length)];
+}
+
+function generate(){
+    let title = document.getElementById("title").value.trim();
+    let subtitle = document.getElementById("subtitle").value.trim();
+    let type = document.getElementById("type").value.trim();
+    let content = document.getElementById("content").value.trim();
+
+    if(!title){ alert("请输入海报主题"); return; }
+    if(!subtitle){ alert("请输入海报副标题"); return; }
+    if(!type){ alert("请输入海报类型"); return; }
+
+    let assist = [
+        "限量手作","体验工坊","亲子专场","新品登场",
+        "创意市集","周末活动","手作课堂","互动体验",
+        "节日限定","手工艺术展","创意装饰","特色展示",
+        "趣味活动","手工DIY","温暖治愈","童趣叙事"
+    ];
+
+    let visuals = [
+        "粘土捏制人物","粘土动物","手工食物模型","微缩建筑场景",
+        "粘土植物","日常物件手工化","手工肌理碎片","麻布/毛线/木片/纸张拼贴",
+        "微缩手工场景","卡通手工物件组合"
+    ];
+
+    let technique = [
+        "立体感塑造","哑光与亮光材质对比","手工痕迹保留（指纹/刮痕/纹路）",
+        "微缩摄影感","虚实结合拼贴","光影表现厚度与重量感","细节刻画与纹理强化"
+    ];
+
+    let layout = [
+        "主标题悬浮或嵌入主体物","副标题挂牌或刻印","辅助文字错位叠加",
+        "标题占画面30%","手写感字体","刻印/压印风格"
+    ];
+
+    let result = document.getElementById("result");
+    result.innerHTML = "";
+
+    for(let i=1;i<=20;i++){
+        let assistText = content ? content : random(assist);
+        let text = `主标题：${title}，
+副标题：${subtitle}，
+海报类型：${type}，
+辅助文字：${assistText}，
+核心视觉元素：${random(visuals)}、${random(visuals)}、${random(visuals)}，
+视觉表现手法：${random(technique)}、${random(technique)}、${random(technique)}，
+文字布局：${random(layout)}、${random(layout)}，
+风格：粘土手工质感、温暖治愈、肌理丰富、光影立体、童趣叙事、视觉焦点明确、整体协调。`;
+
+        let card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+            <div class="number">提示词 ${i}</div>
+            <button class="copyBtn" onclick="copyText(this)">复制</button>
+            <div>${text}</div>
+        `;
+        result.appendChild(card);
+    }
+}
+
+function copyText(btn){
+    let text = btn.parentElement.innerText.replace("复制","");
+    navigator.clipboard.writeText(text);
+    btn.innerText="已复制";
+    setTimeout(()=>{
+        btn.innerText="复制";
+    },3000);
+}
+</script>
+</body>
+</html>
